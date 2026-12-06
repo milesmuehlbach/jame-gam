@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://br0hcfegglhmq"]
 
-[ext_resource type="Script" uid="uid://ci0463ldy5s75" path="res://tile_game.gd" id="1_5grm0"]
+[ext_resource type="Script" uid="uid://ci0463ldy5s75" path="res://scenes/board/tile_game.gd" id="1_5grm0"]
 
 [node name="tile_game" type="Node2D" unique_id=1975092766]
 script = ExtResource("1_5grm0")

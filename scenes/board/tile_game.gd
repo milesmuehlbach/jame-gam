@@ -88,6 +88,11 @@ func move_tile(cell: Vector2i):
 	
 	if is_solved():
 		pass
+	
+func _input(event: InputEvent):
+	if event.is_action_pressed("up"):
+		move_tile(Vector2i(empty_cell.x, empty_cell.y - 1))
+	if event.is_action_pressed("down"):
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
