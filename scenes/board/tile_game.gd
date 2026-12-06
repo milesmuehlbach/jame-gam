@@ -2,13 +2,17 @@ extends Node2D
 
 const TILE = preload("res://scenes/board/tile.tscn")
 
-const SIZE = 6;
+const SIZE = 3;
 const TILE_SIZE = 100
 const TILE_SPACING = 4
 
 var board: Array[Array] = []
 var tiles: Dictionary = {}
 var empty_cell: Vector2i
+
+var game_won = false
+
+@onready var win_text = $Label
 
 @onready var tilecontainer: Node2D = $tilecontainer
 
@@ -28,6 +32,9 @@ func create_tile(number: int, cell: Vector2):
 	return tile
 	
 func can_move(cell: Vector2i):
+	if game_won:
+		return false
+	
 	if cell.x < 0 or cell.x >= SIZE:
 		return false
 	
@@ -48,6 +55,33 @@ func is_solved():
 			
 	return true
 	
+func shuffle_board(moves: int = 200):
+	var directions: Array[Variant] = [
+		Vector2i.UP,
+		Vector2i.DOWN,
+		Vector2i.LEFT,
+		Vector2i.RIGHT
+	]
+	
+	var previous_cell: Vector2i = Vector2i(-1, -1)
+	
+	for i in range(moves):
+		var candidates: Array[Vector2i] = []
+		
+		for direction in directions:
+			var cell_candidate = empty_cell + direction
+			
+			if can_move(cell_candidate) && cell_candidate != previous_cell:
+				candidates.append(cell_candidate)
+				
+		var cell = candidates.pick_random()
+				
+		board[empty_cell.y][empty_cell.x] = board[cell.y][cell.x]
+		board[cell.y][cell.x] = 0
+		
+		previous_cell = empty_cell
+		empty_cell = cell
+	
 func generate_board():
 	board.clear()
 	
@@ -63,6 +97,8 @@ func generate_board():
 				
 			row.append(number)
 		board.append(row)
+		
+	shuffle_board()
 
 func render_board():
 	for y in range(SIZE):
@@ -82,20 +118,36 @@ func move_tile(cell: Vector2i):
 	board[cell.y][cell.x] = 0
 	
 	tiles[number].cell = empty_cell
-	tiles[number].position = grid_to_world(empty_cell)
 	
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(
+			tiles[number],
+			"position",
+			Vector2(grid_to_world(empty_cell)),
+			.1
+	)
+		
 	empty_cell = cell
 	
 	if is_solved():
-		pass
+		win_text.visible = true
+		game_won = true
 	
 func _input(event: InputEvent):
 	if event.is_action_pressed("up"):
-		move_tile(Vector2i(empty_cell.x, empty_cell.y - 1))
+		move_tile(Vector2i(empty_cell.x, empty_cell.y + 1))
 	if event.is_action_pressed("down"):
+		move_tile(Vector2i(empty_cell.x, empty_cell.y - 1))
+	if event.is_action_pressed("left"):
+		move_tile(Vector2i(empty_cell.x + 1, empty_cell.y))
+	if event.is_action_pressed("right"):
+		move_tile(Vector2i(empty_cell.x - 1, empty_cell.y))
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	win_text.visible = false
 	generate_board()
 	render_board()
 

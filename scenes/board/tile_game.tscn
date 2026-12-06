@@ -7,3 +7,11 @@ script = ExtResource("1_5grm0")
 
 [node name="tilecontainer" type="Node2D" parent="." unique_id=714942176]
 position = Vector2(100, 100)
+
+[node name="Label" type="Label" parent="." unique_id=152475631]
+offset_left = 876.0
+offset_top = 8.0
+offset_right = 1137.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 56
+text = "you won!!"
