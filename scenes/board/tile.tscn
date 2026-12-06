@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b2chpgcogtos8"]
+
+[ext_resource type="Script" uid="uid://k3l1krmdao44" path="res://scenes/board/tile.gd" id="1_bfaab"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kxb61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxb61"]
+size = Vector2(100, 100)
+
+[node name="tile" type="Node2D" unique_id=1099749486]
+script = ExtResource("1_bfaab")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1092047899]
+scale = Vector2(100, 100)
+texture = SubResource("PlaceholderTexture2D_kxb61")
+
+[node name="Label" type="Label" parent="." unique_id=1639598238]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "2"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1900567285]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1505377694]
+shape = SubResource("RectangleShape2D_kxb61")
