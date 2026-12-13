@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bis4viqjfnont"]
+
+[ext_resource type="Script" uid="uid://ciil8uei0d7x4" path="res://scenes/game_core/player.gd" id="1_5iuqv"]
+[ext_resource type="Texture2D" uid="uid://bjvmn45yopbjx" path="res://assets/character.png" id="2_q83ry"]
+
+[ext_resource type="Texture2D" path="res://assets/level1/keyskeyskeys o algo o algo.png" id="key"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kxb61"]
+height = 23.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1146964213 groups=["player"]]
+collision_mask = 5
+z_index = 20
+script = ExtResource("1_5iuqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1103655110]
+texture = ExtResource("2_q83ry")
+offset = Vector2(-6, -4.5)
+hframes = 3
+vframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1302874297]
+shape = SubResource("CapsuleShape2D_kxb61")
+
+[node name="Key" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -22)
+z_index = 1
+texture = ExtResource("key")
+hframes = 4
+vframes = 4

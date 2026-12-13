@@ -6,6 +6,7 @@
 script = ExtResource("1_s6cb5")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1913472047]
+z_index = -1
 
 [node name="Contents" type="Node2D" parent="." unique_id=182048668]
 

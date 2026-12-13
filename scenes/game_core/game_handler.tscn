@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://07k55onmwxmc"]
+
+[ext_resource type="PackedScene" uid="uid://ct4ru86bc0afi" path="res://scenes/game_core/level.tscn" id="1_ko0ig"]
+[ext_resource type="Script" uid="uid://dhshhqw2vf0ti" path="res://scenes/game_core/game_handler.gd" id="1_rr01w"]
+[ext_resource type="Resource" uid="uid://csyf1gwaln85e" path="res://levels/level_01.tres" id="2_ajv2g"]
+[ext_resource type="PackedScene" uid="uid://bis4viqjfnont" path="res://scenes/game_core/player.tscn" id="4_t7bo1"]
+[ext_resource type="Script" uid="uid://bxmerg2yrobl6" path="res://scenes/game_core/dungeon_background.gd" id="5_bg"]
+
+[node name="game_handler" type="Node2D" unique_id=1831141909]
+script = ExtResource("1_rr01w")
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=708090917]
+layer = -10
+follow_viewport_enabled = true
+
+[node name="Floor" type="TextureRect" parent="Backdrop" unique_id=880449881]
+modulate = Color(0.32, 0.32, 0.32, 1)
+offset_left = -2048.0
+offset_top = -1344.0
+offset_right = 2048.0
+offset_bottom = 1344.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+script = ExtResource("5_bg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=597443492]
+
+[node name="level" parent="." unique_id=732174309 node_paths=PackedStringArray("player") instance=ExtResource("1_ko0ig")]
+level = ExtResource("2_ajv2g")
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1146964213 instance=ExtResource("4_t7bo1")]
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=1595068022]
+
+[node name="Left" type="VBoxContainer" parent="Controls" unique_id=574701656]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 30.0
+offset_top = -150.0
+offset_right = 290.0
+offset_bottom = 150.0
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="move" type="VBoxContainer" parent="Controls/Left" unique_id=1086732687]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Key" type="Label" parent="Controls/Left/move" unique_id=1985839474]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 46
+text = "wasd"
+horizontal_alignment = 1
+
+[node name="Action" type="Label" parent="Controls/Left/move" unique_id=472406890]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+text = "move"
+horizontal_alignment = 1
+
+[node name="attack" type="VBoxContainer" parent="Controls/Left" unique_id=12905515]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Key" type="Label" parent="Controls/Left/attack" unique_id=1773604349]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 46
+text = "space"
+horizontal_alignment = 1
+
+[node name="Action" type="Label" parent="Controls/Left/attack" unique_id=354142176]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+text = "attack"
+horizontal_alignment = 1
+
+[node name="Right" type="VBoxContainer" parent="Controls" unique_id=1871552394]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -150.0
+offset_right = -30.0
+offset_bottom = 150.0
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="slide tiles" type="VBoxContainer" parent="Controls/Right" unique_id=1305930391]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Key" type="Label" parent="Controls/Right/slide tiles" unique_id=364810110]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 46
+text = "arrow keys"
+horizontal_alignment = 1
+
+[node name="Action" type="Label" parent="Controls/Right/slide tiles" unique_id=854878904]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+text = "slide tiles"
+horizontal_alignment = 1
+
+[node name="zoom" type="VBoxContainer" parent="Controls/Right" unique_id=1143417658]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Key" type="Label" parent="Controls/Right/zoom" unique_id=1034911055]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 46
+text = "e"
+horizontal_alignment = 1
+
+[node name="Action" type="Label" parent="Controls/Right/zoom" unique_id=600354169]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+text = "zoom"
+horizontal_alignment = 1

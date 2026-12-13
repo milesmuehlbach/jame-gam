@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cpg75hcbipx77"]
+
+[ext_resource type="PackedScene" uid="uid://ldg0vhqa8wcd" path="res://scenes/tile_variants/Basic_Tile.tscn" id="1_uw7v7"]
+[ext_resource type="PackedScene" path="res://scenes/tile_variants/level01/door.tscn" id="door"]
+[ext_resource type="Texture2D" uid="uid://bvprxxfmnrtn0" path="res://assets/level1/lastminute.png" id="star"]
+[ext_resource type="Script" uid="uid://cyehmths6no7r" path="res://scenes/tile_variants/level01/star.gd" id="trigger"]
+
+[node name="Base_Tile" unique_id=619411275 instance=ExtResource("1_uw7v7")]
+
+[node name="Area2D" type="Area2D" parent="Contents" parent_id_path=PackedInt32Array(182048668) index="0" unique_id=158935191]
+script = ExtResource("trigger")
+
+[node name="Sprite2D" type="Sprite2D" parent="Contents/Area2D" index="0" unique_id=1268096298]
+texture = ExtResource("star")
+hframes = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Contents/Area2D" index="1" unique_id=1832323110]
+polygon = PackedVector2Array(7, -15.1, 5.6000004, -16, 0, -16, -7, -5.6000004, -10.8, -6, -16, -6, -16, 3.2000008, -8.7, 6.8999996, -7, 14.4, -7, 16, 1.1000004, 16, 4.8999996, 14.700001, 7.5, 16, 13.799999, 16, 16, 13.799999, 16, 10.200001, 13, 7.200001, 16, 4.5, 16, -1.1999998, 8.5, -4, 7, -10)
+
+[node name="LeftDoor" parent="Contents" parent_id_path=PackedInt32Array(182048668) index="1" unique_id=1447733590 instance=ExtResource("door")]
+position = Vector2(-128, 0)
+
+[node name="BottomDoor" parent="Contents" parent_id_path=PackedInt32Array(182048668) index="2" unique_id=829754490 instance=ExtResource("door")]
+position = Vector2(0, 128)

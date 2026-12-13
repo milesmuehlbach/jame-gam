@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://csyf1gwaln85e"]
+
+[ext_resource type="Script" uid="uid://p1kufbbnxhol" path="res://scenes/game_core/level_data.gd" id="1_p6a7c"]
+[ext_resource type="Script" uid="uid://d3newf3dcdfkx" path="res://scenes/game_core/tile_data.gd" id="2_dpay0"]
+[ext_resource type="PackedScene" uid="uid://ldg0vhqa8wcd" path="res://scenes/tile_variants/Basic_Tile.tscn" id="3_7h3od"]
+[ext_resource type="PackedScene" uid="uid://bwvmm3awbtvj7" path="res://scenes/tile_variants/level01/enemytile.tscn" id="4_uktp3"]
+[ext_resource type="PackedScene" uid="uid://cpg75hcbipx77" path="res://scenes/tile_variants/level01/GoalTile.tscn" id="goal"]
+[ext_resource type="PackedScene" path="res://scenes/tile_variants/level01/KeyTile.tscn" id="Key"]
+[ext_resource type="PackedScene" path="res://scenes/tile_variants/level01/LaserTile.tscn" id="Laser"]
+
+[sub_resource type="Resource" id="Resource_p6a7c"]
+script = ExtResource("2_dpay0")
+variant = "bottom_right_opening"
+movable = false
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_dpay0"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("4_uktp3")
+variant = "bottom_left_opening"
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_7h3od"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("Laser")
+variant = "4_way_opening"
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_uktp3"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("goal")
+variant = "bottom_left_opening"
+movable = false
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_w34c6"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("4_uktp3")
+variant = "bottom_opening"
+configuration = 3
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_0svt7"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("4_uktp3")
+variant = "4_way_opening"
+configuration = 2
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_5byca"]
+script = ExtResource("2_dpay0")
+variant = "bottom_top_right_opening"
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_5730c"]
+script = ExtResource("2_dpay0")
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_u7125"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("4_uktp3")
+variant = "top_bottom_opening"
+configuration = 1
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_h17rb"]
+script = ExtResource("2_dpay0")
+variant = "top_bottom_opening"
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[sub_resource type="Resource" id="Resource_wcxux"]
+script = ExtResource("2_dpay0")
+scene = ExtResource("Key")
+variant = "left_opening"
+movable = false
+metadata/_custom_type_script = "uid://d3newf3dcdfkx"
+
+[resource]
+script = ExtResource("1_p6a7c")
+tiles = Array[ExtResource("2_dpay0")]([SubResource("Resource_p6a7c"), SubResource("Resource_dpay0"), SubResource("Resource_7h3od"), SubResource("Resource_uktp3"), SubResource("Resource_w34c6"), null, SubResource("Resource_0svt7"), SubResource("Resource_5byca"), SubResource("Resource_5730c"), SubResource("Resource_u7125"), SubResource("Resource_h17rb"), SubResource("Resource_wcxux")])
+metadata/_custom_type_script = "uid://p1kufbbnxhol"

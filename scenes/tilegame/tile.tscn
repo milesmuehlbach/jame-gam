@@ -2,7 +2,13 @@
 
 [ext_resource type="Script" uid="uid://k3l1krmdao44" path="res://scenes/tilegame/tile.gd" id="1_bfaab"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kxb61"]
+[sub_resource type="Gradient" id="Gradient_igv6y"]
+offsets = PackedFloat32Array(0, 0.9939759)
+colors = PackedColorArray(0.36847892, 0.36847895, 0.36847892, 1, 0.42941594, 0.42941603, 0.429416, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2vlwh"]
+gradient = SubResource("Gradient_igv6y")
+width = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxb61"]
 size = Vector2(100, 100)
@@ -12,13 +18,15 @@ script = ExtResource("1_bfaab")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1092047899]
 scale = Vector2(100, 100)
-texture = SubResource("PlaceholderTexture2D_kxb61")
+texture = SubResource("GradientTexture1D_2vlwh")
 
 [node name="Label" type="Label" parent="." unique_id=1639598238]
 offset_left = -50.0
 offset_top = -50.0
 offset_right = 50.0
 offset_bottom = 50.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
 text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1

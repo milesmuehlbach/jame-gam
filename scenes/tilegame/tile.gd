@@ -16,7 +16,3 @@ func _ready() -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		clicked.emit(number)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

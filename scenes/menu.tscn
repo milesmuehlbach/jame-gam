@@ -2,30 +2,87 @@
 
 [ext_resource type="Script" uid="uid://cspadm8qludbg" path="res://scenes/menu.gd" id="1_yqeox"]
 
-[node name="menu" type="Node2D" unique_id=828180186]
+[ext_resource type="Script" path="res://scenes/game_core/dungeon_background.gd" id="2_floor"]
+[ext_resource type="Texture2D" path="res://assets/character.png" id="3_hero"]
+
+[ext_resource type="Theme" path="res://scenes/dungeon_ui.tres" id="4_ui"]
+
+[sub_resource type="Shader" id="gray"]
+code = "shader_type canvas_item;
+void fragment() {
+    COLOR.rgb = vec3(dot(COLOR.rgb, vec3(0.299, 0.587, 0.114)));
+}"
+
+[sub_resource type="ShaderMaterial" id="grayscale"]
+shader = SubResource("gray")
+
+[node name="menu" type="Control" unique_id=828180186]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("4_ui")
 script = ExtResource("1_yqeox")
 
-[node name="Button" type="Button" parent="." unique_id=1066451059]
-offset_left = 23.0
-offset_top = 302.0
-offset_right = 213.0
-offset_bottom = 351.0
-text = "play"
+[node name="Floor" type="TextureRect" parent="."]
+material = SubResource("grayscale")
+modulate = Color(0.32, 0.32, 0.32, 1)
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+script = ExtResource("2_floor")
 
-[node name="Label" type="Label" parent="." unique_id=1605305219]
-offset_left = 17.0
-offset_top = 41.0
-offset_right = 419.0
-offset_bottom = 248.0
-theme_override_font_sizes/font_size = 151
-text = "game"
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
 
-[node name="Button2" type="Button" parent="." unique_id=286886388]
-offset_left = 22.0
-offset_top = 363.0
-offset_right = 214.0
-offset_bottom = 412.0
-text = "tile game"
+[node name="Stack" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
 
-[connection signal="pressed" from="Button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[node name="Portrait" type="Control" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+
+[node name="Origin" type="Control" parent="Center/Stack/Portrait"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="Hero" type="Sprite2D" parent="Center/Stack/Portrait/Origin"]
+offset = Vector2(-6, -4.5)
+scale = Vector2(5, 5)
+texture = ExtResource("3_hero")
+hframes = 3
+vframes = 3
+
+[node name="Title" type="Label" parent="Center/Stack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.94, 1)
+theme_override_font_sizes/font_size = 180
+text = "SlideCrawler"
+horizontal_alignment = 1
+
+[node name="Space" type="Control" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Play" type="Button" parent="Center/Stack"]
+custom_minimum_size = Vector2(510, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 44
+text = "play level 1"
+
+[node name="Prototype" type="Button" parent="Center/Stack"]
+custom_minimum_size = Vector2(510, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 44
+text = "tile game prototype"
+
+
+[connection signal="pressed" from="Center/Stack/Play" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Center/Stack/Prototype" to="." method="_on_button_2_pressed"]

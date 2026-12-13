@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tile_variants/Basic_Tile.tscn" id="base"]
+[ext_resource type="Script" path="res://scenes/tile_variants/level01/key.gd" id="key"]
+[ext_resource type="Texture2D" path="res://assets/level1/keyskeyskeys o algo o algo.png" id="art"]
+
+[sub_resource type="CircleShape2D" id="pickup"]
+radius = 12.0
+
+[node name="KeyTile" instance=ExtResource("base")]
+
+[node name="Key" type="Area2D" parent="Contents" index="0"]
+script = ExtResource("key")
+
+[node name="Sprite2D" type="Sprite2D" parent="Contents/Key"]
+texture = ExtResource("art")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Contents/Key"]
+shape = SubResource("pickup")

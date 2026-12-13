@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/level1/lastminute.png" id="art"]
+
+[sub_resource type="RectangleShape2D" id="door"]
+size = Vector2(32, 32)
+
+[node name="Door" type="StaticBody2D" groups=["locked_doors"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+hframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("door")

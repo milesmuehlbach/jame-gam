@@ -4,7 +4,7 @@ const TILE = preload("res://scenes/tilegame/tile.tscn")
 
 const SIZE = 5;
 const TILE_SIZE = 100
-const TILE_SPACING = 6
+const TILE_SPACING = 8
 const BOARD_SIZE = SIZE * TILE_SIZE + (SIZE - 1) * TILE_SPACING
 const BOARD_MARGIN = 24.0
 const WIN_LABEL_GAP = 16.0
@@ -185,6 +185,6 @@ func _ready() -> void:
 	generate_board()
 	render_board()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")

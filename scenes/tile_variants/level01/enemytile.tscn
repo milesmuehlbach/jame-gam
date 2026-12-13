@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bwvmm3awbtvj7"]
+
+[ext_resource type="PackedScene" uid="uid://ldg0vhqa8wcd" path="res://scenes/tile_variants/Basic_Tile.tscn" id="1_jlnyf"]
+[ext_resource type="Script" uid="uid://2pfen2g8uew" path="res://scenes/tile_variants/level01/enemytile.gd" id="2_yhqal"]
+
+[node name="Base_Tile" unique_id=619411275 instance=ExtResource("1_jlnyf")]
+script = ExtResource("2_yhqal")
+configuration = 0

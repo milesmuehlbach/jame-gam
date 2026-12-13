@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://ct4ru86bc0afi"]
 
-[node name="level" type="Node2D" unique_id=732174309]
+[ext_resource type="Script" uid="uid://c8m0qpr5ar82p" path="res://scenes/game_core/level.gd" id="1_2rmg7"]
+
+[node name="level" type="Node2D" groups=["dungeon"] unique_id=732174309]
+script = ExtResource("1_2rmg7")
 
 [node name="game_container" type="Node2D" parent="." unique_id=429788791]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1501916952]

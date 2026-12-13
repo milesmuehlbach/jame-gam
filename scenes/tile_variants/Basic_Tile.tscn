@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://d4hd0oxrc3chx" path="res://scenes/tile_variants/basetile.tscn" id="1_3g6j5"]
 [ext_resource type="Texture2D" uid="uid://mjcnykgpyv5w" path="res://assets/level1/level 1 all wall variants.png" id="2_enjc6"]
-[ext_resource type="Script" uid="uid://dqbvliyhgksh7" path="res://scenes/tile_variants/basic_tiles/basic_tile.gd" id="2_hy6wr"]
+[ext_resource type="Script" uid="uid://dqbvliyhgksh7" path="res://scenes/tile_variants/basic_tile.gd" id="2_hy6wr"]
 [ext_resource type="Texture2D" uid="uid://c2sy44vtg35uh" path="res://assets/level1/level 1 with bg.png" id="3_6sd1c"]
 
 [node name="Base_Tile" unique_id=619411275 instance=ExtResource("1_3g6j5")]
 script = ExtResource("2_hy6wr")
-movable = null
+variant = "full"
 
 [node name="Background" parent="." index="0" unique_id=1913472047]
 texture = ExtResource("3_6sd1c")
@@ -24,3 +24,6 @@ texture = ExtResource("2_enjc6")
 hframes = 3
 vframes = 3
 frame = 1
+
+[node name="WallBody" type="AnimatableBody2D" parent="." index="3" unique_id=1191872801]
+sync_to_physics = false
