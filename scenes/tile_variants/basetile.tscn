@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d4hd0oxrc3chx"]
+
+[ext_resource type="Script" uid="uid://7o3mvjyvd4l2" path="res://scenes/tile_variants/basetile.gd" id="1_s6cb5"]
+
+[node name="Base_Tile" type="Node2D" unique_id=619411275]
+script = ExtResource("1_s6cb5")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1913472047]
+
+[node name="Contents" type="Node2D" parent="." unique_id=182048668]
+
+[node name="Collisions" type="Area2D" parent="." unique_id=1285716859]
+
+[node name="WallsSprite" type="Sprite2D" parent="Collisions" unique_id=1970641512]

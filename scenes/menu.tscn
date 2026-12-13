@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cj65nm6fx2d51"]
+
+[ext_resource type="Script" uid="uid://cspadm8qludbg" path="res://scenes/menu.gd" id="1_yqeox"]
+
+[node name="menu" type="Node2D" unique_id=828180186]
+script = ExtResource("1_yqeox")
+
+[node name="Button" type="Button" parent="." unique_id=1066451059]
+offset_left = 23.0
+offset_top = 302.0
+offset_right = 213.0
+offset_bottom = 351.0
+text = "play"
+
+[node name="Label" type="Label" parent="." unique_id=1605305219]
+offset_left = 17.0
+offset_top = 41.0
+offset_right = 419.0
+offset_bottom = 248.0
+theme_override_font_sizes/font_size = 151
+text = "game"
+
+[node name="Button2" type="Button" parent="." unique_id=286886388]
+offset_left = 22.0
+offset_top = 363.0
+offset_right = 214.0
+offset_bottom = 412.0
+text = "tile game"
+
+[connection signal="pressed" from="Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

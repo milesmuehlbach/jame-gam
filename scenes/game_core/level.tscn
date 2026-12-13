@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ct4ru86bc0afi"]
+
+[node name="level" type="Node2D" unique_id=732174309]
+
+[node name="game_container" type="Node2D" parent="." unique_id=429788791]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1501916952]

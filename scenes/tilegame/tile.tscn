@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2chpgcogtos8"]
 
-[ext_resource type="Script" uid="uid://k3l1krmdao44" path="res://scenes/board/tile.gd" id="1_bfaab"]
+[ext_resource type="Script" uid="uid://k3l1krmdao44" path="res://scenes/tilegame/tile.gd" id="1_bfaab"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kxb61"]
 
@@ -15,9 +15,13 @@ scale = Vector2(100, 100)
 texture = SubResource("PlaceholderTexture2D_kxb61")
 
 [node name="Label" type="Label" parent="." unique_id=1639598238]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
 text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1900567285]
 
